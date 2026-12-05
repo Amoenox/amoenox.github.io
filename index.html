@@ -6,103 +6,240 @@
   <title>Abhishek (@amoenox)</title>
   <style>
     :root {
-      --bg: #0b0b0d;
-      --card: #131317;
-      --border: #232329;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #ffffff;
+      --bg: #050709;
+      --card: #0c1015;
+      --card-hover: #111820;
+      --border: #1a242e;
+      --cyan: #06b6d4;
+      --cyan-bright: #22d3ee;
+      --cyan-glow: rgba(6, 182, 212, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.12), transparent 55%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 24px;
+      padding: 20px 16px 40px;
     }
 
     .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
+      animation: fadeUp 0.55s ease both;
     }
 
-    .profile {
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner & Profile Header */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .banner {
+      height: 145px;
+      width: 100%;
+      background: linear-gradient(135deg, #062832 0%, #050709 55%, #083344 100%);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .clock-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(5, 7, 9, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--cyan-bright);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .profile-body {
+      padding: 0 20px 20px;
+      position: relative;
+    }
+
+    .avatar-wrap {
+      margin-top: -44px;
+      margin-bottom: 12px;
       display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 28px;
+      justify-content: space-between;
+      align-items: flex-end;
     }
 
     .avatar {
-      width: 72px;
-      height: 72px;
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--cyan);
       background: var(--card);
-      border: 1px solid var(--border);
+      object-fit: cover;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: var(--accent);
-      object-fit: cover;
-      flex-shrink: 0;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
     }
 
-    .name-block h1 {
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: var(--cyan-bright);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--cyan-bright);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan-bright);
+    }
+
+    .name-row h1 {
       font-size: 1.5rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .handle {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .section {
-      margin-bottom: 28px;
-    }
-
-    .section-title {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-bottom: 12px;
+      color: var(--cyan-bright);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
     }
 
     .bio {
-      color: #d4d4d8;
-      font-size: 0.98rem;
+      color: #cbd5e1;
+      font-size: 0.93rem;
     }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    /* Sections */
+    .section {
+      margin-bottom: 20px;
     }
 
-    .tag {
+    .section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan-bright);
+      margin-bottom: 10px;
+      padding-left: 2px;
+      font-weight: 600;
+    }
+
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      color: #e4e4e7;
+      border-radius: 16px;
+      padding: 16px;
     }
 
+    /* Setup Grid */
+    .setup-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setup-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(26, 36, 46, 0.7);
+    }
+
+    .setup-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .setup-label {
+      color: var(--muted);
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    .setup-val {
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .setup-sub {
+      display: block;
+      color: var(--cyan-bright);
+      font-size: 0.77rem;
+      font-weight: 400;
+    }
+
+    /* Tags & Favorites */
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .fav-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .fav-box:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .fav-head {
+      font-size: 0.75rem;
+      color: var(--cyan-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .fav-text {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    /* Links Grid */
     .links {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -117,106 +254,305 @@
       color: var(--text);
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.92rem;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 0.9rem;
       font-weight: 500;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+      transition: all 0.2s ease;
     }
 
     .link-btn:hover {
-      border-color: #52525b;
+      background: var(--card-hover);
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan-glow);
       transform: translateY(-2px);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      color: var(--cyan-bright);
+      flex-shrink: 0;
     }
 
     .arrow {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
 
+    .link-btn:hover .arrow {
+      color: var(--cyan-bright);
+    }
+
+    /* Footer */
     footer {
-          margin-top: 36px;
+      margin-top: 28px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.8rem;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.8rem;
     }
 
-    @media (max-width: 480px) {
-      .links {
-        grid-template-columns: 1fr;
-      }
+    .views-badge {
+      height: 20px;
+      border-radius: 4px;
+      opacity: 0.9;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0c1820;
+      color: var(--cyan-bright);
+      border: 1px solid var(--cyan);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 460px) {
+      .fav-grid { grid-template-columns: 1fr; }
+      .links { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <main class="container">
 
-    <!-- Profile Header -->
-    <header class="profile">
-      <img
-        src="https://github.com/amoenox.png"
-        alt="Abhishek"
-        class="avatar"
-        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-      />
-      <div class="avatar" style="display: none;">A</div>
-      <div class="name-block">
-        <h1>Abhishek</h1>
-        <p class="handle">@amoenox • India</p>
+    <!-- HERO CARD (BANNER + PFP + BIO) -->
+    <section class="hero-card">
+      <!-- BANNER: Apni banner image lagane ke liye repo me 'banner.jpg' upload karo, ya URL yahan paste karo -->
+      <div class="banner" style="background-image: url('banner.jpg'), linear-gradient(135deg, #062832 0%, #050709 55%, #083344 100%);">
+        <div class="clock-pill" id="ist-clock">IST --:--</div>
       </div>
-    </header>
 
-    <!-- About Section -->
-    <section class="section">
-      <h2 class="section-title">About</h2>
-      <p class="bio">
-        Hey, I'm Abhishek (aka amoenox). Tech enthusiast who enjoys minimalist setups, exploring open-source tools, and customizing devices.
-      </p>
+      <div class="profile-body">
+        <div class="avatar-wrap">
+          <!-- PFP: Abhi GitHub DP auto-load hogi. Custom photo ke liye src ko 'pfp.jpg' kar dena -->
+          <img
+            src="https://github.com/amoenox.png"
+            alt="Abhishek"
+            class="avatar"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="avatar" style="display: none;">A</div>
+
+          <div class="status-badge">
+            <span class="dot"></span>
+            <span>Xiaomi.eu • Sky</span>
+          </div>
+        </div>
+
+        <div class="name-row">
+          <h1>Abhishek</h1>
+          <p class="handle">@amoenox • India</p>
+        </div>
+
+        <p class="bio">
+          Tech enthusiast, custom ROM hopper, and minimalist setup lover. Into Android modding, Linux, open-source apps, anime, and lossless music.
+        </p>
+      </div>
     </section>
 
-    <!-- Interests Section -->
+    <!-- SETUP & DEVICES -->
     <section class="section">
-      <h2 class="section-title">Interests</h2>
-      <div class="tags">
-        <span class="tag">Android & Custom ROMs</span>
-        <span class="tag">Linux</span>
-        <span class="tag">Anime</span>
-        <span class="tag">Gaming</span>
-        <span class="tag">Music</span>
+      <h2 class="section-title">Setup & Daily Drivers</h2>
+      <div class="card">
+        <div class="setup-list">
+          <div class="setup-item">
+            <span class="setup-label">Smartphone</span>
+            <span class="setup-val">
+              Redmi 12 5G (sky)
+              <span class="setup-sub">Xiaomi.eu ROM • Ex-Infinity X / Lunaris</span>
+            </span>
+          </div>
+          <div class="setup-item">
+            <span class="setup-label">PC</span>
+            <span class="setup-val">
+              Linux Mint
+              <span class="setup-sub">Minimal & Ad-free workflow</span>
+            </span>
+          </div>
+          <div class="setup-item">
+            <span class="setup-label">Go-To Apps</span>
+            <span class="setup-val">Via, MiXplorer, Musicolet, AyuGram</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Links Section -->
+    <!-- FAVORITES -->
     <section class="section">
-      <h2 class="section-title">Links</h2>
+      <h2 class="section-title">Favorites</h2>
+      <div class="fav-grid">
+        <div class="fav-box">
+          <div class="fav-head">Anime</div>
+          <p class="fav-text">Your Name, Suzume, Bleach, Death Note</p>
+        </div>
+        <div class="fav-box">
+          <div class="fav-head">Gaming</div>
+          <p class="fav-text">Hollow Knight, BGMI, Free Fire</p>
+        </div>
+        <div class="fav-box">
+          <div class="fav-head">Music</div>
+          <p class="fav-text">Phonk, Indie Hindi & Lossless Audio</p>
+        </div>
+        <div class="fav-box">
+          <div class="fav-head">Interests</div>
+          <p class="fav-text">Custom ROMs, Root, FOSS & Telegram Bots</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIALS & PROFILES -->
+    <section class="section">
+      <h2 class="section-title">Links & Profiles</h2>
       <div class="links">
+
         <a href="https://github.com/amoenox" target="_blank" rel="noopener" class="link-btn">
-          <span>GitHub</span>
+          <span class="link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </span>
           <span class="arrow">↗</span>
         </a>
+
         <a href="https://t.me/amoenox" target="_blank" rel="noopener" class="link-btn">
-          <span>Telegram</span>
+          <span class="link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            Telegram
+          </span>
           <span class="arrow">↗</span>
         </a>
+
         <a href="https://instagram.com/amoenox" target="_blank" rel="noopener" class="link-btn">
-          <span>Instagram</span>
+          <span class="link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            Instagram
+          </span>
           <span class="arrow">↗</span>
         </a>
-        <a href="mailto:your-email@example.com" class="link-btn">
-          <span>Email</span>
+
+        <a href="https://anilist.co/user/amoenox" target="_blank" rel="noopener" class="link-btn">
+          <span class="link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            AniList
+          </span>
           <span class="arrow">↗</span>
         </a>
+
+        <a href="https://www.last.fm/user/amoenox" target="_blank" rel="noopener" class="link-btn">
+          <span class="link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            Last.fm
+          </span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a href="https://libre.fm/user/iabhishek" target="_blank" rel="noopener" class="link-btn">
+          <span class="link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            Libre.fm
+          </span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <!-- TELEGRAM CHANNEL: Yahan apna channel link paste karo (nahi chahiye toh ye <a> block delete kar dena) -->
+        <a href="https://t.me/Voidaudioo" target="_blank" rel="noopener" class="link-btn">
+          <span class="link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+            TG Channel
+          </span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <!-- EMAIL COPY: Neeche 'YOUR_EMAIL@gmail.com' ki jagah apna email daal dena -->
+        <button type="button" class="link-btn" onclick="copyEmail('amoenox@gmail.com')">
+          <span class="link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Copy Email
+          </span>
+          <span class="arrow">⧉</span>
+        </button>
+
       </div>
     </section>
 
+    <!-- FOOTER & VISITOR COUNTER -->
     <footer>
-      <span>© 2026 Abhishek</span>
-      <span>amoenox.github.io</span>
+      <span>© 2026 Abhishek • amoenox.github.io</span>
+      <img
+        class="views-badge"
+        src="https://komarev.com/ghpvc/?username=amoenox&color=06b6d4&style=flat-square&label=VIEWS"
+        alt="Views"
+        onerror="this.style.display='none'"
+      />
     </footer>
 
   </main>
+
+  <div class="toast" id="toast">Email copied to clipboard!</div>
+
+  <script>
+    // Live IST Clock
+    function updateClock() {
+      const now = new Date();
+      const timeStr = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      }).format(now);
+      document.getElementById('ist-clock').textContent = 'IST ' + timeStr.toUpperCase();
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // One-Click Email Copy
+    function copyEmail(email) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email);
+      } else {
+        const temp = document.createElement('input');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      const toast = document.getElementById('toast');
+      toast.textContent = 'Copied: ' + email;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
 </body>
 </html>
