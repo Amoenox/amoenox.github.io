@@ -135,4 +135,88 @@
     }
 
     footer {
-    
+          margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 480px) {
+      .links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <!-- Profile Header -->
+    <header class="profile">
+      <img
+        src="https://github.com/amoenox.png"
+        alt="Abhishek"
+        class="avatar"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="avatar" style="display: none;">A</div>
+      <div class="name-block">
+        <h1>Abhishek</h1>
+        <p class="handle">@amoenox • India</p>
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="section">
+      <h2 class="section-title">About</h2>
+      <p class="bio">
+        Hey, I'm Abhishek (aka amoenox). Tech enthusiast who enjoys minimalist setups, exploring open-source tools, and customizing devices.
+      </p>
+    </section>
+
+    <!-- Interests Section -->
+    <section class="section">
+      <h2 class="section-title">Interests</h2>
+      <div class="tags">
+        <span class="tag">Android & Custom ROMs</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Anime</span>
+        <span class="tag">Gaming</span>
+        <span class="tag">Music</span>
+      </div>
+    </section>
+
+    <!-- Links Section -->
+    <section class="section">
+      <h2 class="section-title">Links</h2>
+      <div class="links">
+        <a href="https://github.com/amoenox" target="_blank" rel="noopener" class="link-btn">
+          <span>GitHub</span>
+          <span class="arrow">↗</span>
+        </a>
+        <a href="https://t.me/amoenox" target="_blank" rel="noopener" class="link-btn">
+          <span>Telegram</span>
+          <span class="arrow">↗</span>
+        </a>
+        <a href="https://instagram.com/amoenox" target="_blank" rel="noopener" class="link-btn">
+          <span>Instagram</span>
+          <span class="arrow">↗</span>
+        </a>
+        <a href="mailto:your-email@example.com" class="link-btn">
+          <span>Email</span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Abhishek</span>
+      <span>amoenox.github.io</span>
+    </footer>
+
+  </main>
+</body>
+</html>
