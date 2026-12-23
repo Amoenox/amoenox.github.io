@@ -1,764 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abhishek (@amoenox)</title>
-  <!-- Custom Favicon (GitHub PFP) -->
-  <link rel="icon" type="image/png" href="https://github.com/amoenox.png" />
-  <style>
-    :root {
-      --bg: #050709;
-      --card: #0c1015;
-      --card-hover: #111820;
-      --border: #1a242e;
-      --cyan: #06b6d4;
-      --cyan-bright: #22d3ee;
-      --cyan-glow: rgba(6, 182, 212, 0.16);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 18% 0%, rgba(6, 182, 212, 0.12), transparent 45%),
-        radial-gradient(circle at 85% 10%, rgba(34, 211, 238, 0.08), transparent 40%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.55;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px 40px;
-    }
-
-    .page {
-      width: 100%;
-      max-width: 1040px;
-      animation: fadeUp 0.5s ease both;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* 2-Column Bento Layout on PC, Single Column on Mobile */
-    .bento-layout {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-width: 0;
-    }
-
-    /* Mouse Spotlight Glow Effect */
-    .glow-card {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .glow-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        340px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(34, 211, 238, 0.13),
-        transparent 65%
-      );
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @media (hover: hover) {
-      .glow-card:hover::before {
-        opacity: 1;
-      }
-    }
-
-    .glow-card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Left Sticky Hero Card */
-    .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      position: sticky;
-      top: 24px;
-    }
-
-    .banner {
-      height: 135px;
-      width: 100%;
-      background: linear-gradient(135deg, #062832 0%, #050709 55%, #083344 100%);
-      background-size: cover;
-      background-position: center;
-      position: relative;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .clock-pill {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(5, 7, 9, 0.8);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      color: var(--cyan-bright);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-    }
-
-    .profile-body {
-      padding: 0 20px 20px;
-    }
-
-    .avatar-wrap {
-      margin-top: -42px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
-    .avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 0 2px var(--cyan);
-      background: var(--card);
-      object-fit: cover;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--cyan-bright);
-      flex-shrink: 0;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      color: var(--cyan-bright);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 500;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      background: var(--cyan-bright);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--cyan-bright);
-    }
-
-    .name-row h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .handle {
-      color: var(--cyan-bright);
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-    }
-
-    .bio {
-      color: #cbd5e1;
-      font-size: 0.91rem;
-      margin-bottom: 16px;
-    }
-
-    /* Quick Action Bar (Audio, Share, QR) */
-    .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .action-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: #080b0f;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 8px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s ease;
-    }
-
-    .action-btn:hover,
-    .action-btn.active {
-      border-color: var(--cyan);
-      color: var(--cyan-bright);
-      background: rgba(6, 182, 212, 0.1);
-    }
-
-    .action-btn svg {
-      width: 15px;
-      height: 15px;
-      color: var(--cyan-bright);
-      flex-shrink: 0;
-    }
-
-    /* Section Headings & Cards */
-    .section-title {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--cyan-bright);
-      margin-bottom: 10px;
-      padding-left: 2px;
-      font-weight: 600;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    /* Setup Grid */
-    .setup-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .setup-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(26, 36, 46, 0.7);
-    }
-
-    .setup-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .setup-label {
-      color: var(--muted);
-      font-size: 0.84rem;
-      flex-shrink: 0;
-    }
-
-    .setup-val {
-      color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 500;
-      text-align: right;
-    }
-
-    .setup-sub {
-      display: block;
-      color: var(--cyan-bright);
-      font-size: 0.76rem;
-      font-weight: 400;
-    }
-
-    /* Mini Interactive Terminal */
-    .terminal-card {
-      background: #070a0e;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .term-header {
-      background: #0d131a;
-      border-bottom: 1px solid var(--border);
-      padding: 9px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .term-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .term-dots span {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #23303d;
-    }
-
-    .term-dots span:nth-child(1) { background: #ef4444; }
-    .term-dots span:nth-child(2) { background: #eab308; }
-    .term-dots span:nth-child(3) { background: #06b6d4; }
-
-    .term-body {
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: #cbd5e1;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-
-    .term-line {
-      margin-bottom: 6px;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .term-cmd { color: var(--cyan-bright); font-weight: 600; }
-    .term-key { color: var(--cyan-bright); }
-    .term-dim { color: var(--muted); }
-
-    .term-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-top: 1px solid rgba(26, 36, 46, 0.8);
-      background: #090d12;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-    }
-
-    .term-prompt {
-      color: var(--cyan-bright);
-      flex-shrink: 0;
-    }
-
-    .term-input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      width: 100%;
-    }
-
-    .term-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 14px 12px;
-      background: #090d12;
-    }
-
-    .chip {
-      background: #101720;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .chip:hover {
-      border-color: var(--cyan);
-      color: var(--cyan-bright);
-    }
-
-    /* Favorites & Stash Grids */
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .mini-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      transition: border-color 0.2s ease;
-    }
-
-    .mini-box:hover {
-      border-color: rgba(34, 211, 238, 0.45);
-    }
-
-    .mini-head {
-      font-size: 0.74rem;
-      color: var(--cyan-bright);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 5px;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .tag-pill {
-      font-size: 0.66rem;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.28);
-      color: var(--cyan-bright);
-      padding: 1px 7px;
-      border-radius: 999px;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    .mini-text {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-
-    /* Links Grid */
-    .links {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 12px 14px;
-      border-radius: 13px;
-      font-size: 0.89rem;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-      width: 100%;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .link-btn:hover {
-      background: var(--card-hover);
-      border-color: var(--cyan);
-      box-shadow: 0 0 16px var(--cyan-glow);
-      transform: translateY(-2px);
-    }
-
-    .link-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .icon {
-      width: 18px;
-      height: 18px;
-      color: var(--cyan-bright);
-      flex-shrink: 0;
-    }
-
-    .arrow {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .link-btn:hover .arrow {
-      color: var(--cyan-bright);
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .views-badge {
-      height: 20px;
-      border-radius: 4px;
-      opacity: 0.92;
-    }
-
-    /* QR Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 4, 6, 0.8);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-      z-index: 50;
-    }
-
-    .modal-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-box {
-      background: var(--card);
-      border: 1px solid var(--cyan);
-      border-radius: 18px;
-      padding: 22px;
-      width: 100%;
-      max-width: 290px;
-      text-align: center;
-      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.2);
-    }
-
-    .modal-box h3 {
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-
-    .modal-sub {
-      color: var(--cyan-bright);
-      font-size: 0.8rem;
-      margin-bottom: 14px;
-    }
-
-    .qr-img {
-      width: 190px;
-      height: 190px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      padding: 8px;
-      background: #070a0e;
-      margin-bottom: 14px;
-    }
-
-    .close-btn {
-      width: 100%;
-      padding: 9px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #111820;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .close-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan-bright);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0c1820;
-      color: var(--cyan-bright);
-      border: 1px solid var(--cyan);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
-      z-index: 60;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 860px) {
-      .bento-layout {
-        grid-template-columns: 1fr;
-      }
-      .hero-card {
-        position: static;
-      }
-      .page {
-        max-width: 600px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .two-col-grid,
-      .links {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Abhishek (@amoenox)</title>
+<link rel="icon" type="image/png" href="https://github.com/amoenox.png"/>
+<style>
+:root{--bg:#050709;--c:#0c1015;--ch:#111820;--b:#1a242e;--cy:#06b6d4;--cb:#22d3ee;--cg:rgba(6,182,212,.16);--t:#f1f5f9;--m:#94a3b8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);background-image:radial-gradient(circle at 18% 0%,rgba(6,182,212,.12),transparent 45%),radial-gradient(circle at 85% 10%,rgba(34,211,238,.08),transparent 40%);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;line-height:1.55;min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px}
+.page{width:100%;max-width:1040px;animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.bento{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+.rcol{display:flex;flex-direction:column;gap:20px;min-width:0}
+.g{position:relative;overflow:hidden}
+.g::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.13),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none;z-index:0}
+@media(hover:hover){.g:hover::before{opacity:1}}
+.g>*{position:relative;z-index:1}
+.hero{background:var(--c);border:1px solid var(--b);border-radius:18px;position:sticky;top:24px}
+.ban{height:135px;width:100%;background:linear-gradient(135deg,#062832 0%,#050709 55%,#083344 100%);background-size:cover;background-position:center;position:relative;border-bottom:1px solid var(--b)}
+.clk{position:absolute;top:12px;right:12px;background:rgba(5,7,9,.8);backdrop-filter:blur(8px);border:1px solid rgba(34,211,238,.28);color:var(--cb);padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:500}
+.pb{padding:0 20px 20px}
+.aw{margin-top:-42px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.av{width:84px;height:84px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--cy);background:var(--c);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;color:var(--cb);flex-shrink:0}
+.st{display:inline-flex;align-items:center;gap:6px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);color:var(--cb);padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:500}
+.dot{width:7px;height:7px;background:var(--cb);border-radius:50%;box-shadow:0 0 8px var(--cb)}
+.hero h1{font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.hdl{color:var(--cb);font-size:.88rem;margin-bottom:10px}
+.bio{color:#cbd5e1;font-size:.91rem;margin-bottom:16px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:14px;border-top:1px solid var(--b)}
+.ab{display:flex;align-items:center;justify-content:center;gap:6px;background:#080b0f;border:1px solid var(--b);color:var(--t);padding:9px 8px;border-radius:10px;font-size:.78rem;font-weight:500;cursor:pointer;font-family:inherit;transition:.2s}
+.ab:hover,.ab.on{border-color:var(--cy);color:var(--cb);background:rgba(6,182,212,.1)}
+.ic{width:18px;height:18px;color:var(--cb);flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ab .ic{width:15px;height:15px}
+.ttl{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--cb);margin-bottom:10px;padding-left:2px;font-weight:600}
+.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:16px}
+.sl{display:flex;flex-direction:column;gap:12px}
+.si{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(26,36,46,.7)}
+.si:last-child{padding-bottom:0;border-bottom:none}
+.sk{color:var(--m);font-size:.84rem;flex-shrink:0}
+.sv{color:var(--t);font-size:.88rem;font-weight:500;text-align:right}
+.ss{display:block;color:var(--cb);font-size:.76rem;font-weight:400}
+.term{background:#070a0e;border:1px solid var(--b);border-radius:16px;overflow:hidden}
+.th{background:#0d131a;border-bottom:1px solid var(--b);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;font-family:ui-monospace,Consolas,monospace;font-size:.76rem;color:var(--m)}
+.td{display:flex;gap:6px}
+.td span{width:9px;height:9px;border-radius:50%}
+.td span:nth-child(1){background:#ef4444}
+.td span:nth-child(2){background:#eab308}
+.td span:nth-child(3){background:#06b6d4}
+.tb{padding:14px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;line-height:1.55;color:#cbd5e1;max-height:220px;overflow-y:auto}
+.tl{margin-bottom:6px;white-space:pre-wrap;word-break:break-word}
+.tc{color:var(--cb);font-weight:600}
+.tk{color:var(--cb)}
+.tm{color:var(--m)}
+.ti{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid rgba(26,36,46,.8);background:#090d12;font-family:ui-monospace,Consolas,monospace;font-size:.82rem}
+.tp{color:var(--cb);flex-shrink:0}
+.tin{background:transparent;border:none;outline:none;color:var(--t);font-family:inherit;font-size:.82rem;width:100%}
+.chp{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 12px;background:#090d12}
+.cp{background:#101720;border:1px solid var(--b);color:var(--m);padding:3px 9px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;cursor:pointer;transition:.2s}
+.cp:hover{border-color:var(--cy);color:var(--cb)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mb{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:13px 14px;transition:border-color .2s}
+.mb:hover{border-color:rgba(34,211,238,.45)}
+.mh{font-size:.74rem;color:var(--cb);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:.66rem;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.28);color:var(--cb);padding:1px 7px;border-radius:999px;text-transform:none;letter-spacing:0}
+.mt{font-size:.85rem;color:#cbd5e1}
+.lb{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--t);background:var(--c);border:1px solid var(--b);padding:12px 14px;border-radius:13px;font-size:.89rem;font-weight:500;cursor:pointer;font-family:inherit;width:100%;transition:.2s}
+.lb:hover{background:var(--ch);border-color:var(--cy);box-shadow:0 0 16px var(--cg);transform:translateY(-2px)}
+.ll{display:flex;align-items:center;gap:10px}
+.ar{color:var(--m);font-size:.85rem}
+.lb:hover .ar{color:var(--cb)}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;color:var(--m);font-size:.8rem}
+.vb{height:20px;border-radius:4px;opacity:.92}
+.mo{position:fixed;inset:0;background:rgba(2,4,6,.8);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .22s;z-index:50}
+.mo.open{opacity:1;pointer-events:auto}
+.mbx{background:var(--c);border:1px solid var(--cy);border-radius:18px;padding:22px;width:100%;max-width:290px;text-align:center;box-shadow:0 12px 40px rgba(6,182,212,.2)}
+.mbx h3{font-size:1rem;margin-bottom:4px}
+.ms{color:var(--cb);font-size:.8rem;margin-bottom:14px}
+.qri{width:190px;height:190px;border-radius:12px;border:1px solid var(--b);padding:8px;background:#070a0e;margin-bottom:14px}
+.cbn{width:100%;padding:9px;border-radius:10px;border:1px solid var(--b);background:var(--ch);color:var(--t);font-family:inherit;font-size:.85rem;cursor:pointer}
+.cbn:hover{border-color:var(--cy);color:var(--cb)}
+.tst{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0c1820;color:var(--cb);border:1px solid var(--cy);padding:9px 18px;border-radius:999px;font-size:.84rem;font-weight:500;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 6px 24px rgba(0,0,0,.55);z-index:60}
+.tst.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:860px){.bento{grid-template-columns:1fr}.hero{position:static}.page{max-width:600px}}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div class="page">
-    <div class="bento-layout">
-
-      <!-- LEFT COLUMN: STICKY HERO PROFILE -->
-      <aside class="hero-card glow-card">
-        <!-- BANNER: Repo me 'banner.jpg' upload karo, warna default cyan gradient dikhega -->
-        <div class="banner" style="background-image: url('banner.jpg'), linear-gradient(135deg, #062832 0%, #050709 55%, #083344 100%);">
-          <div class="clock-pill" id="ist-clock">IST --:--</div>
+<div class="page">
+  <div class="bento">
+    <aside class="hero g">
+      <div class="ban" style="background-image:url('banner.jpg'),linear-gradient(135deg,#062832 0%,#050709 55%,#083344 100%)">
+        <div class="clk" id="clk">IST --:--</div>
+      </div>
+      <div class="pb">
+        <div class="aw">
+          <img src="https://github.com/amoenox.png" alt="Abhishek" class="av" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="av" style="display:none">A</div>
+          <div class="st"><span class="dot"></span><span>Xiaomi.eu • Sky</span></div>
         </div>
+        <h1>Abhishek</h1>
+        <p class="hdl">@amoenox • India</p>
+        <p class="bio">Tech enthusiast, custom ROM hopper, and minimalist setup lover. Into Android modding, Linux, open-source apps, anime, and lossless audio.</p>
+        <div class="qa">
+          <button type="button" class="ab" id="abtn" onclick="togAudio()">
+            <svg class="ic" id="aic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <span id="alb">Music</span>
+          </button>
+          <button type="button" class="ab" onclick="shareIt()">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Share</span>
+          </button>
+          <button type="button" class="ab" onclick="togQR(1)">
+            <svg class="ic" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></svg>
+            <span>QR</span>
+          </button>
+        </div>
+      </div>
+    </aside>
 
-        <div class="profile-body">
-          <div class="avatar-wrap">
-            <!-- PFP: GitHub DP auto-load hogi. Custom photo ke liye 'pfp.jpg' kar dena -->
-            <img
-              src="https://github.com/amoenox.png"
-              alt="Abhishek"
-              class="avatar"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="avatar" style="display: none;">A</div>
-
-            <div class="status-badge">
-              <span class="dot"></span>
-              <span>Xiaomi.eu • Sky</span>
-            </div>
+    <main class="rcol">
+      <section>
+        <h2 class="ttl">Terminal</h2>
+        <div class="term g">
+          <div class="th"><div class="td"><span></span><span></span><span></span></div><span>amoenox@sky:~</span><span>bash</span></div>
+          <div class="tb" id="tout"></div>
+          <div class="ti">
+            <span class="tp">amoenox@sky:~$</span>
+            <input type="text" id="tin" class="tin" placeholder="type 'help' or tap below..." autocomplete="off" spellcheck="false"/>
           </div>
-
-          <div class="name-row">
-            <h1>Abhishek</h1>
-            <p class="handle">@amoenox • India</p>
-          </div>
-
-          <p class="bio">
-            Tech enthusiast, custom ROM hopper, and minimalist setup lover. Into Android modding, Linux, open-source apps, anime, and lossless audio.
-          </p>
-
-          <!-- QUICK ACTIONS: AMBIENT AUDIO + SHARE + QR -->
-          <div class="quick-actions">
-            <button type="button" class="action-btn" id="audio-btn" onclick="toggleAudio()">
-              <svg id="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-              <span id="audio-label">Music</span>
-            </button>
-
-            <button type="button" class="action-btn" onclick="shareSite()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-              <span>Share</span>
-            </button>
-
-            <button type="button" class="action-btn" onclick="toggleQR(true)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
-              <span>QR</span>
-            </button>
+          <div class="chp">
+            <button type="button" class="cp" onclick="run('neofetch')">neofetch</button>
+            <button type="button" class="cp" onclick="run('whoami')">whoami</button>
+            <button type="button" class="cp" onclick="run('setup')">setup</button>
+            <button type="button" class="cp" onclick="run('stash')">stash</button>
+            <button type="button" class="cp" onclick="run('links')">links</button>
+            <button type="button" class="cp" onclick="run('clear')">clear</button>
           </div>
         </div>
-      </aside>
+      </section>
 
-      <!-- RIGHT COLUMN: BENTO DASHBOARD -->
-      <main class="right-col">
-
-        <!-- INTERACTIVE MINI TERMINAL -->
-        <section>
-          <h2 class="section-title">Terminal</h2>
-          <div class="terminal-card glow-card">
-            <div class="term-header">
-              <div class="term-dots"><span></span><span></span><span></span></div>
-              <span>amoenox@sky:~</span>
-              <span>bash</span>
-            </div>
-            <div class="term-body" id="term-output"></div>
-            <div class="term-input-row">
-              <span class="term-prompt">amoenox@sky:~$</span>
-              <input
-                type="text"
-                id="term-input"
-                class="term-input"
-                placeholder="type 'help' or tap a command below..."
-                autocomplete="off"
-                spellcheck="false"
-              />
-            </div>
-            <div class="term-chips">
-              <button type="button" class="chip" onclick="runCmd('neofetch')">neofetch</button>
-              <button type="button" class="chip" onclick="runCmd('whoami')">whoami</button>
-              <button type="button" class="chip" onclick="runCmd('setup')">setup</button>
-              <button type="button" class="chip" onclick="runCmd('stash')">stash</button>
-              <button type="button" class="chip" onclick="runCmd('links')">links</button>
-              <button type="button" class="chip" onclick="runCmd('clear')">clear</button>
-            </div>
+      <section>
+        <h2 class="ttl">Setup & Daily Drivers</h2>
+        <div class="card g">
+          <div class="sl">
+            <div class="si"><span class="sk">Smartphone</span><span class="sv">Redmi 12 5G (sky)<span class="ss">Xiaomi.eu ROM • Ex-Infinity X / Lunaris</span></span></div>
+            <div class="si"><span class="sk">PC</span><span class="sv">Linux Mint<span class="ss">Minimal & Ad-free workflow</span></span></div>
+            <div class="si"><span class="sk">Go-To Apps</span><span class="sv">Via, MiXplorer, Musicolet, AyuGram</span></div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- SETUP & DAILY DRIVERS -->
-        <section>
-          <h2 class="section-title">Setup & Daily Drivers</h2>
-          <div class="card glow-card">
-            <div class="setup-list">
-              <div class="setup-item">
-                <span class="setup-label">Smartphone</span>
-                <span class="setup-val">
-                  Redmi 12 5G (sky)
-                  <span class="setup-sub">Xiaomi.eu ROM • Ex-Infinity X / Lunaris</span>
-                </span>
-              </div>
-              <div class="setup-item">
-                <span class="setup-label">PC</span>
-                <span class="setup-val">
-                  Linux Mint
-                  <span class="setup-sub">Minimal & Ad-free workflow</span>
-                </span>
-              </div>
-              <div class="setup-item">
-                <span class="setup-label">Go-To Apps</span>
-                <span class="setup-val">Via, MiXplorer, Musicolet, AyuGram</span>
-              </div>
-            </div>
-          </div>
-        </section>
+      <section>
+        <h2 class="ttl">Stash & Showcase</h2>
+        <div class="grid2">
+          <div class="mb g"><div class="mh"><span>FOSS & Lite Picks</span><span class="pill">Android</span></div><p class="mt">Via Browser, LocalSend, Hail, MiXplorer & ad-free audio clients.</p></div>
+          <div class="mb g"><div class="mh"><span>ROM & Root Lab</span><span class="pill">sky</span></div><p class="mt">KowSU root, Xiaomi.eu daily driver, custom modules & tweaks.</p></div>
+          <div class="mb g"><div class="mh"><span>Audio Channel</span><span class="pill">Telegram</span></div><p class="mt">Lossless tracks, audio configs & setups on @Voidaudioo.</p></div>
+          <div class="mb g"><div class="mh"><span>Scrobbling</span><span class="pill">Open</span></div><p class="mt">100% open music tracking via ListenBrainz & Libre.fm.</p></div>
+        </div>
+      </section>
 
-        <!-- STASH & SHOWCASE -->
-        <section>
-          <h2 class="section-title">Stash & Showcase</h2>
- 
+      <section>
+        <h2 class="ttl">Favorites</h2>
+        <div class="grid2">
+          <div class="mb g"><div class="mh">Anime</div><p class="mt">Your Name, Suzume, Bleach, Death Note</p></div>
+          <div class="mb g"><div class="mh">Gaming</div><p class="mt">Hollow Knight, BGMI, Free Fire</p></div>
+          <div class="mb g"><div class="mh">Music</div><p class="mt">Phonk, Indie Hindi & Lossless Audio</p></div>
+          <div class="mb g"><div class="mh">Interests</div><p class="mt">Custom ROMs, Root, FOSS & Telegram Bots</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ttl">Links & Profiles</h2>
+        <div class="grid2">
+          <a href="https://github.com/amoenox" target="_blank" rel="noopener" class="lb g"><span class="ll"><svg class="ic" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</span><span class="ar">↗</span></a>
+          <a href="https://t.me/amoenox" target="_blank" rel="noopener" class="lb g"><span class="ll"><svg class="ic" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Telegram</span><span class="ar">↗</span></a>
+          <a href="https://instagram.com/amoenox" target="_blank" rel="noopener" class="lb g"><span class="ll"><svg class="ic" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Instagram</span><span class="ar">↗</span></a>
+          <a href="https://anilist.co/user/amoenox" target="_blank" rel="noopener" class="lb g"><span class="ll"><svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>AniList</span><span class="ar">↗</span></a>
+          <a href="https://listenbrainz.org/user/amoenox" target="_blank" rel="noopener" class="lb g"><span class="ll"><svg class="ic" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>ListenBrainz</span><span class="ar">↗</span></a>
+          <a href="https://libre.fm/user/iabhishek" target="_blank" rel="noopener" class="lb g"><span class="ll"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>Libre.fm</span><span class="ar">↗</span></a>
+          <a href="https://t.me/Voidaudioo" target="_blank" rel="noopener" class="lb g"><span class="ll"><svg class="ic" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5M19.1 4.9C23 8.8 23 15.1 19.1 19"/><circle cx="12" cy="12" r="2"/></svg>TG Channel</span><span class="ar">↗</span></a>
+          <button type="button" class="lb g" onclick="cpy('amoenox@gmail.com','Copied: amoenox@gmail.com')"><span class="ll"><svg class="ic" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Copy Email</span><span class="ar">⧉</span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>© 2026 Abhishek • amoenox.github.io</span>
+    <img class="vb" src="https://hits.sh/amoenox.github.io.svg?style=flat-square&label=VIEWS&color=06b6d4&labelColor=111820" alt="Views"/>
+  </footer>
+</div>
+
+<audio id="aud" loop preload="none"><source src="music.mp3" type="audio/mpeg"/></audio>
+
+<div class="mo" id="qrm" onclick="if(event.target===this)togQR(0)">
+  <div class="mbx">
+    <h3>Scan to Visit</h3>
+    <p class="ms">amoenox.github.io</p>
+    <img class="qri" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://amoenox.github.io&color=22d3ee&bgcolor=070a0e" alt="QR"/>
+    <button type="button" class="cbn" onclick="togQR(0)">Close</button>
+  </div>
+</div>
+
+<div class="tst" id="tst"></div>
+
+<script>
+function clk(){
+  const s=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date());
+  document.getElementById('clk').textContent='IST '+s.toUpperCase();
+}
+clk();setInterval(clk,1000);
+
+let tt;
+function msg(t){const e=document.getElementById('tst');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2300);}
+function cpy(v,m){if(navigator.clipboard)navigator.clipboard.writeText(v);else{const i=document.createElement('input');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();}msg(m);}
+function shareIt(){const u='https://amoenox.github.io';if(navigator.share)navigator.share({title:'Abhishek (@amoenox)',url:u}).catch(()=>{});else cpy(u,'Site link copied!');}
+function togQR(o){document.getElementById('qrm').classList.toggle('open',!!o);}
+
+const aud=document.getElementById('aud'),ab=document.getElementById('abtn'),al=document.getElementById('alb'),ai=document.getElementById('aic');
+let pl=false;
+const i0='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+const i1='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+function togAudio(){
+  if(!pl){aud.volume=.35;aud.play().then(()=>{pl=true;ab.classList.add('on');al.textContent='Playing';ai.innerHTML=i1;}).catch(()=>msg('Repo me music.mp3 upload karo!'));}
+  else{aud.pause();pl=false;ab.classList.remove('on');al.textContent='Music';ai.innerHTML=i0;}
+}
+
+document.querySelectorAll('.g').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');}));
+
+const out=document.getElementById('tout'),inp=document.getElementById('tin');
+const cmds={
+  help:()=>'<span class="tk">Commands:</span> neofetch, whoami, setup, stash, links, clear',
+  whoami:()=>'Abhishek (@amoenox) — India | Custom ROM hopper, Linux & FOSS enthusiast.',
+  neofetch:()=>'<span class="tk">amoenox@sky</span>\n<span class="tm">-----------------</span>\n<span class="tk">Device:</span> Redmi 12 5G (sky)\n<span class="tk">ROM:</span> Xiaomi.eu (Rooted)\n<span class="tk">PC OS:</span> Linux Mint\n<span class="tk">Music:</span> ListenBrainz & Libre.fm\n<span class="tk">Theme:</span> Cyan (#06b6d4) & Black',
+  setup:()=>'Phone: Redmi 12 5G (Xiaomi.eu) | PC: Linux Mint | Apps: Via, MiXplorer, Musicolet, AyuGram',
+  stash:()=>'FOSS Picks: Via, LocalSend, Hail, MiXplorer | TG: @Voidaudioo',
+  links:()=>'GitHub / TG / IG / AniList / ListenBrainz: @amoenox | Libre.fm: @iabhishek'
+};
+function add(h){const d=document.createElement('div');d.className='tl';d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight;}
+function run(r){
+  const c=r.trim().toLowerCase();if(!c)return;
+  if(c==='clear'){out.innerHTML='';return;}
+  add('<span class="tc">$ '+c+'</span>');
+  add(cmds[c]?cmds[c]():'<span class="tm">command not found: '+c+' (type help)</span>');
+}
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){run(inp.value);inp.value='';}});
+run('neofetch');
+</script>
+</body>
+</html>
